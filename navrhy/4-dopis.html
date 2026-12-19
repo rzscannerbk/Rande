@@ -1,0 +1,25 @@
+<!DOCTYPE html><html lang="cs"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Rande s Lukášem</title><link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Lora:ital@0;1&display=swap" rel="stylesheet"><style>*{box-sizing:border-box;margin:0;padding:0}body{min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 16px;overflow:hidden}.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:100%;max-width:560px}.u b{display:block;font-variant-numeric:tabular-nums}.u i{display:block;font-style:normal}.done{display:none}body.is-done .cd{display:none}body.is-done .done{display:block}
+body{background:#e9d5c4 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Ctext x='8' y='28' font-size='18' fill='%23d9b8a3'%3E♥%3C/text%3E%3C/svg%3E");font-family:Lora,serif;color:#5a2e2e}
+.card{background:#fffaf2;max-width:520px;width:100%;padding:40px 26px 34px;border-radius:6px;transform:rotate(-1.2deg);
+box-shadow:0 18px 40px rgba(90,46,46,.25);position:relative;background-image:repeating-linear-gradient(transparent 0 31px,#f0dccb 31px 32px)}
+.card::before{content:'';position:absolute;top:-14px;left:50%;width:110px;height:28px;margin-left:-55px;background:rgba(255,190,200,.7);transform:rotate(3deg)}
+.hi{font-style:italic;color:#9a6b5c}
+h1{font-family:'Dancing Script',cursive;font-size:clamp(2.8rem,12vw,4.4rem);color:#b3264a;margin:10px 0 6px;line-height:1.1}
+.date{font-style:italic;margin-bottom:26px}
+.u b{font-family:'Dancing Script',cursive;font-size:clamp(2.2rem,10vw,3.2rem);color:#b3264a}
+.u i{font-size:.8rem;font-style:italic;color:#9a6b5c}
+.sig{font-family:'Dancing Script';font-size:1.6rem;margin-top:24px;text-align:right}
+.done{font-family:'Dancing Script';font-size:2.6rem;color:#b3264a}
+</style></head><body><div class="card">
+<div class="hi">Zvu tě na…</div><h1>Rande s Lukášem</h1><div class="date">28. prosince 2026 v 19:00</div><div class="cd"><div class="u"><b id="d">0</b><i id="dl">dní</i></div><div class="u"><b id="h">00</b><i id="hl">hodin</i></div><div class="u"><b id="m">00</b><i id="ml">minut</i></div><div class="u"><b id="s">00</b><i id="sl">sekund</i></div></div><div class="done">Je to tady! ♥</div>
+<div class="sig">Těším se ♥</div></div>
+<script>
+const T=Date.UTC(2026,11,28,18,0,0);
+const P=(n,a,b,c)=>n===1?a:(n>=2&&n<=4?b:c);const z=n=>String(n).padStart(2,'0');const $=i=>document.getElementById(i);
+function t(){let x=T-Date.now();if(x<=0){document.body.classList.add('is-done');return}x=Math.floor(x/1000);
+const d=Math.floor(x/86400),h=Math.floor(x%86400/3600),m=Math.floor(x%3600/60),s=x%60;
+$('d').textContent=d;$('h').textContent=z(h);$('m').textContent=z(m);$('s').textContent=z(s);
+$('dl').textContent=P(d,'den','dny','dní');$('hl').textContent=P(h,'hodina','hodiny','hodin');
+$('ml').textContent=P(m,'minuta','minuty','minut');$('sl').textContent=P(s,'sekunda','sekundy','sekund');}
+setInterval(t,1000);t();
+</script></body></html>

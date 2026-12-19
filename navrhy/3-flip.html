@@ -1,0 +1,21 @@
+<!DOCTYPE html><html lang="cs"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Rande s Lukášem</title><link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@500;700&display=swap" rel="stylesheet"><style>*{box-sizing:border-box;margin:0;padding:0}body{min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 16px;overflow:hidden}.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:100%;max-width:560px}.u b{display:block;font-variant-numeric:tabular-nums}.u i{display:block;font-style:normal}.done{display:none}body.is-done .cd{display:none}body.is-done .done{display:block}
+body{background:radial-gradient(circle at 50% 30%,#33333d,#111116);color:#eee;font-family:Inter,sans-serif}
+h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(3rem,14vw,5.5rem);letter-spacing:.04em;line-height:1;color:#ff4f6d}
+.date{font-weight:700;letter-spacing:.2em;color:#aaa;font-size:.85rem;margin:8px 0 34px}
+.u b{position:relative;font-family:'Bebas Neue',sans-serif;font-size:clamp(3rem,14vw,5rem);line-height:1.25;color:#f5f5f5;
+background:linear-gradient(#2b2b33 0 50%,#222229 50%);border-radius:10px;box-shadow:0 10px 25px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.08)}
+.u b::after{content:'';position:absolute;left:0;right:0;top:50%;height:2px;background:#0d0d10}
+.u i{font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:#888;margin-top:10px;font-weight:700}
+.done{font-family:'Bebas Neue';font-size:3rem;color:#ff4f6d}
+</style></head><body>
+<h1>Rande s Lukášem ♥</h1><div class="date">28. 12. 2026 · 19:00</div><div class="cd"><div class="u"><b id="d">0</b><i id="dl">dní</i></div><div class="u"><b id="h">00</b><i id="hl">hodin</i></div><div class="u"><b id="m">00</b><i id="ml">minut</i></div><div class="u"><b id="s">00</b><i id="sl">sekund</i></div></div><div class="done">Je to tady! ♥</div>
+<script>
+const T=Date.UTC(2026,11,28,18,0,0);
+const P=(n,a,b,c)=>n===1?a:(n>=2&&n<=4?b:c);const z=n=>String(n).padStart(2,'0');const $=i=>document.getElementById(i);
+function t(){let x=T-Date.now();if(x<=0){document.body.classList.add('is-done');return}x=Math.floor(x/1000);
+const d=Math.floor(x/86400),h=Math.floor(x%86400/3600),m=Math.floor(x%3600/60),s=x%60;
+$('d').textContent=d;$('h').textContent=z(h);$('m').textContent=z(m);$('s').textContent=z(s);
+$('dl').textContent=P(d,'den','dny','dní');$('hl').textContent=P(h,'hodina','hodiny','hodin');
+$('ml').textContent=P(m,'minuta','minuty','minut');$('sl').textContent=P(s,'sekunda','sekundy','sekund');}
+setInterval(t,1000);t();
+</script></body></html>

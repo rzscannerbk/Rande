@@ -1,0 +1,23 @@
+<!DOCTYPE html><html lang="cs"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Rande s Lukášem</title><link href="https://fonts.googleapis.com/css2?family=Monoton&family=Orbitron:wght@500;800&display=swap" rel="stylesheet"><style>*{box-sizing:border-box;margin:0;padding:0}body{min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 16px;overflow:hidden}.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:100%;max-width:560px}.u b{display:block;font-variant-numeric:tabular-nums}.u i{display:block;font-style:normal}.done{display:none}body.is-done .cd{display:none}body.is-done .done{display:block}
+body{background:#0b0418;color:#fff;font-family:Orbitron,sans-serif;
+background-image:linear-gradient(transparent 0 60%,rgba(255,0,170,.15)),repeating-linear-gradient(90deg,rgba(0,240,255,.12) 0 1px,transparent 1px 60px),repeating-linear-gradient(0deg,rgba(0,240,255,.12) 0 1px,transparent 1px 60px)}
+.date{color:#00f0ff;letter-spacing:.3em;font-size:.85rem;text-shadow:0 0 8px #00f0ff}
+h1{font-family:Monoton,cursive;font-weight:400;font-size:clamp(2.2rem,10vw,4.4rem);line-height:1.15;margin:18px 0 34px;color:#ff3df2;
+text-shadow:0 0 6px #ff3df2,0 0 20px #ff3df2,0 0 50px #ff0090;animation:fl 4s infinite}
+@keyframes fl{0%,92%,100%{opacity:1}93%{opacity:.4}95%{opacity:1}96%{opacity:.6}}
+.u{border:2px solid #00f0ff;border-radius:10px;padding:16px 2px;box-shadow:0 0 12px rgba(0,240,255,.6),inset 0 0 12px rgba(0,240,255,.3)}
+.u b{font-size:clamp(1.8rem,8vw,3rem);font-weight:800;color:#fff;text-shadow:0 0 10px #00f0ff}
+.u i{font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:#ff9cf5;margin-top:8px}
+.done{font-family:Monoton;font-size:2.2rem;color:#ff3df2;text-shadow:0 0 20px #ff3df2}
+</style></head><body>
+<div class="date">28.12.2026 // 19:00</div><h1>Rande s Lukášem</h1><div class="cd"><div class="u"><b id="d">0</b><i id="dl">dní</i></div><div class="u"><b id="h">00</b><i id="hl">hodin</i></div><div class="u"><b id="m">00</b><i id="ml">minut</i></div><div class="u"><b id="s">00</b><i id="sl">sekund</i></div></div><div class="done">Je to tady! ♥</div>
+<script>
+const T=Date.UTC(2026,11,28,18,0,0);
+const P=(n,a,b,c)=>n===1?a:(n>=2&&n<=4?b:c);const z=n=>String(n).padStart(2,'0');const $=i=>document.getElementById(i);
+function t(){let x=T-Date.now();if(x<=0){document.body.classList.add('is-done');return}x=Math.floor(x/1000);
+const d=Math.floor(x/86400),h=Math.floor(x%86400/3600),m=Math.floor(x%3600/60),s=x%60;
+$('d').textContent=d;$('h').textContent=z(h);$('m').textContent=z(m);$('s').textContent=z(s);
+$('dl').textContent=P(d,'den','dny','dní');$('hl').textContent=P(h,'hodina','hodiny','hodin');
+$('ml').textContent=P(m,'minuta','minuty','minut');$('sl').textContent=P(s,'sekunda','sekundy','sekund');}
+setInterval(t,1000);t();
+</script></body></html>
