@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2a0a1e">
+<title>Rande s Lukášem</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    min-height: 100dvh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: max(24px, env(safe-area-inset-top)) 20px max(24px, env(safe-area-inset-bottom));
+    font-family: 'Inter', system-ui, sans-serif;
+    color: #fff4f8;
+    background: radial-gradient(ellipse at 50% 0%, #7a1f4a 0%, #3b0d2a 45%, #14040f 100%);
+    overflow: hidden;
+    text-align: center;
+  }
+  .hearts { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+  .heart {
+    position: absolute; bottom: -40px; opacity: 0;
+    color: #ff6fa5; animation: float linear infinite;
+  }
+  @keyframes float {
+    0%   { transform: translateY(0) scale(.8); opacity: 0; }
+    10%  { opacity: .55; }
+    100% { transform: translateY(-110vh) scale(1.2); opacity: 0; }
+  }
+  main { position: relative; z-index: 1; width: 100%; max-width: 640px; }
+  .date {
+    font-size: .95rem; letter-spacing: .25em; text-transform: uppercase;
+    color: #ffb3cf; margin-bottom: 14px;
+  }
+  h1 {
+    font-family: 'Playfair Display', Georgia, serif; font-style: italic;
+    font-size: clamp(2.6rem, 11vw, 4.6rem); line-height: 1.05;
+    margin-bottom: 36px;
+    text-shadow: 0 4px 30px rgba(255, 80, 150, .45);
+  }
+  .big-heart {
+    display: inline-block; font-style: normal; color: #ff4d8d;
+    animation: beat 1.2s ease-in-out infinite;
+  }
+  @keyframes beat {
+    0%, 100% { transform: scale(1); }
+    15% { transform: scale(1.18); }
+    30% { transform: scale(1); }
+    45% { transform: scale(1.12); }
+  }
+  .countdown {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;
+  }
+  .unit {
+    background: rgba(255, 255, 255, .07);
+    border: 1px solid rgba(255, 170, 205, .25);
+    border-radius: 18px; padding: 18px 4px 14px;
+    backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  }
+  .num {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(2rem, 9vw, 3.4rem); font-variant-numeric: tabular-nums;
+    line-height: 1;
+  }
+  .lbl {
+    margin-top: 8px; font-size: .72rem; letter-spacing: .15em;
+    text-transform: uppercase; color: #ffb3cf;
+  }
+  .done {
+    display: none;
+    font-family: 'Playfair Display', Georgia, serif; font-style: italic;
+    font-size: clamp(1.8rem, 8vw, 2.8rem);
+  }
+  body.is-done .countdown { display: none; }
+  body.is-done .done { display: block; }
+</style>
+</head>
+<body>
+  <div class="hearts" id="hearts"></div>
+  <main>
+    <div class="date">28. 12. 2026 · 19:00</div>
+    <h1>Rande s Lukášem <span class="big-heart">♥</span></h1>
+
+    <div class="countdown">
+      <div class="unit"><div class="num" id="d">0</div><div class="lbl" id="dl">dní</div></div>
+      <div class="unit"><div class="num" id="h">00</div><div class="lbl" id="hl">hodin</div></div>
+      <div class="unit"><div class="num" id="m">00</div><div class="lbl" id="ml">minut</div></div>
+      <div class="unit"><div class="num" id="s">00</div><div class="lbl" id="sl">sekund</div></div>
+    </div>
+
+    <div class="done">Je to tady! ♥</div>
+  </main>
+
+<script>
+  // 28. 12. 2026 19:00 pražského času (v zimě UTC+1) = 18:00 UTC
+  const TARGET = Date.UTC(2026, 11, 28, 18, 0, 0);
+
+  function plural(n, one, few, many) {
+    if (n === 1) return one;
+    if (n >= 2 && n <= 4) return few;
+    return many;
+  }
+  const pad = n => String(n).padStart(2, '0');
+  const $ = id => document.getElementById(id);
+
+  function tick() {
+    let diff = TARGET - Date.now();
+    if (diff <= 0) {
+      document.body.classList.add('is-done');
+      clearInterval(timer);
+      return;
+    }
+    diff = Math.floor(diff / 1000);
+    const d = Math.floor(diff / 86400);
+    const h = Math.floor(diff % 86400 / 3600);
+    const m = Math.floor(diff % 3600 / 60);
+    const s = diff % 60;
+    $('d').textContent = d;
+    $('h').textContent = pad(h);
+    $('m').textContent = pad(m);
+    $('s').textContent = pad(s);
+    $('dl').textContent = plural(d, 'den', 'dny', 'dní');
+    $('hl').textContent = plural(h, 'hodina', 'hodiny', 'hodin');
+    $('ml').textContent = plural(m, 'minuta', 'minuty', 'minut');
+    $('sl').textContent = plural(s, 'sekunda', 'sekundy', 'sekund');
+  }
+  const timer = setInterval(tick, 1000);
+  tick();
+
+  // Padající srdíčka na pozadí
+  const box = $('hearts');
+  for (let i = 0; i < 18; i++) {
+    const el = document.createElement('span');
+    el.className = 'heart';
+    el.textContent = '♥';
+    el.style.left = Math.random() * 100 + 'vw';
+    el.style.fontSize = (12 + Math.random() * 22) + 'px';
+    el.style.animationDuration = (9 + Math.random() * 10) + 's';
+    el.style.animationDelay = (-Math.random() * 18) + 's';
+    box.appendChild(el);
+  }
+</script>
+</body>
+</html>
